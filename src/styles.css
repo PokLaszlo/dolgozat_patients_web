@@ -1,1 +1,23 @@
-/* You can add global styles to this file, and also import other style files */
+@media screen and (max-width: 600px) {
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+
+    thead tr {
+        display: none;
+    }
+    td:before{
+        content: attr(data-column);
+        display: block;
+        font-weight: bold;
+        float: left;
+    }
+    td {
+        border: none;
+        text-align: right;
+    }
+    td button{
+        margin-right: 100%;
+    }
+
+}

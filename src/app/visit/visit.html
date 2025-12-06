@@ -1,1 +1,88 @@
-<p>visit works!</p>
+<h2>Látogatások</h2>
+
+<!-- Button trigger modal -->
+<button type="button" class="btn btn-primary mb-3" (click)="setModal()">
+  Hozzáad
+</button>
+
+<table class="table table-info">
+    <thead class="table thead">
+        <tr>
+            <th>Id</th>
+            <th>Páciens_id</th>
+            <th>Dátum</th>
+            <th>Diagnózis</th>
+            <th>Orvos</th>
+            <th></th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(v of visit;track v.id){
+            <tr>
+                <td data-column="Id: "> {{v.id}}</td>
+                <td data-column="Páciens_id: ">{{v.patientId}} </td>
+                <td data-column="Dátum: ">{{v.date}} </td>
+                <td data-column="Diagnózis: ">{{v.diagnosis}} </td>
+                <td data-column="Orvos: ">{{v.doctor}} </td>
+                <td><button class="btn btn-warning" (click)="startUpdate(v)">Szerkeszt</button></td>
+                <td><button class="btn btn-danger" (click)="confirm_Animation_Window(v.id)">Töröl</button></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Modal -->
+ @if(showModal){
+    <div class="modal" style="display: block;">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h1 class="modal-title fs-5" id="exampleModalLabel">
+                {{addMode?"Hozzáad":"Szerkeszt"}}
+              </h1>
+              <button type="button" class="btn-close" (click)="closeModal()"></button>
+            </div>
+            <div class="modal-body">
+              <form id="formId" [formGroup]="visitForm" (submit)="Save()">
+                @if(!addMode){
+                    <div class="mb-3">
+                      <label for="id" class="form-label">Id</label>
+                      <input type="text" class="form-control" id="id" formControlName="id" readonly>
+                    </div>
+                }
+                <div class="mb-3">
+                  <label for="patId" class="form-label">Páciens_Id</label>
+                  <select formControlName="patientId" id="patId" class="form-select">
+                    @for(p of patients;track p.id){
+                      <option value="{{p.id}}"> {{p.name}} </option>
+                    }
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label for="date" class="form-label">Dátum</label>
+                  <input type="date" class="form-control" id="date" formControlName="date">
+                </div>
+                <div class="mb-3">
+                  <label for="diagnosis" class="form-label">Diagnózis</label>
+                  <input type="text" class="form-control" id="diagnosis" formControlName="diagnosis">
+                </div>
+                <div class="mb-3">
+                  <label for="doctor" class="form-label">Orvos</label>
+                  <input type="text" class="form-control" id="doctor" formControlName="doctor">
+                </div>
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" (click)="closeModal()">Bezár</button>
+              @if(addMode){
+                <button type="submit" class="btn btn-primary" form="formId">Hozzáad</button>
+              }@else{
+                <button type="submit" class="btn btn-warning" form="formId">Módosít</button>
+              }
+            </div>
+          </div>
+        </div>
+    </div>
+    <div class="modal-backdrop fade show"></div>
+ }

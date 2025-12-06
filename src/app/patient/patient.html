@@ -1,1 +1,84 @@
-<p>patient works!</p>
+<h2>Páciensek</h2>
+
+<!-- Button trigger modal -->
+<button type="button" class="btn btn-primary mb-3" (click)="setModal()">
+  Hozzáad
+</button>
+
+<table class="table table-info">
+    <thead class="table thead">
+        <tr>
+            <th>Id</th>
+            <th>Név</th>
+            <th>Születési_dátum</th>
+            <th>Szám</th>
+            <th>Telefonszám</th>
+            <th></th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(p of patients;track p.id){
+            <tr>
+                <td data-column="Id"> {{p.id}}</td>
+                <td data-column="Név">{{p.name}} </td>
+                <td data-column="Születési_dátum">{{p.birthDate}} </td>
+                <td data-column="Szám">{{p.socialNumber}} </td>
+                <td data-column="Telefonszám">{{p.phone}} </td>
+                <td><button class="btn btn-warning" (click)="startUpdate(p)">Szerkeszt</button></td>
+                <td><button class="btn btn-danger" (click)="confirm_Animation_Window(p.id)">Töröl</button></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Modal -->
+ @if(showModal){
+    <div class="modal" style="display: block;">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h1 class="modal-title fs-5" id="exampleModalLabel">
+                {{addMode?"Hozzáad":"Szerkeszt"}}
+              </h1>
+              <button type="button" class="btn-close" (click)="closeModal()"></button>
+            </div>
+            <div class="modal-body">
+              <form id="formid" [formGroup]="patientForm" (submit)="Save()">
+                @if(!addMode){
+                    <div class="mb-3">
+                      <label for="id" class="form-label">Id</label>
+                      <input type="text" class="form-control" id="id" formControlName="id" readonly>
+                    </div>
+                }
+                <div class="mb-3">
+                  <label for="name" class="form-label">Név</label>
+                  <input type="text" class="form-control" id="name" formControlName="name">
+                </div>
+                <div class="mb-3">
+                  <label for="birthDate" class="form-label">Születési_dátum</label>
+                  <input type="text" class="form-control" id="birthDate" formControlName="birthDate">
+                </div>
+                <div class="mb-3">
+                  <label for="socialNumber" class="form-label">Szám</label>
+                  <input type="text" class="form-control" id="socialNumber" formControlName="socialNumber">
+                </div>
+                <div class="mb-3">
+                  <label for="phone" class="form-label">Telefonszám</label>
+                  <input type="text" class="form-control" id="phone" formControlName="phone">
+                </div>
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" (click)="closeModal()">Bezár</button>
+              @if(addMode){
+                <button type="submit" class="btn btn-primary" form="formid">Hozzáad</button>
+              }@else{
+                <button type="submit" class="btn btn-warning" form="formid">Módosít</button>
+              }
+            </div>
+          </div>
+        </div>
+    </div>
+    <div class="modal-backdrop fade show"></div>
+ }
